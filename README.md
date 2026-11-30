@@ -85,5 +85,5 @@ Completing the project involves several steps:
 5. Create a CodePipeline pipeline triggered by GitHub checkins
 6. Create a CodeBuild stage which will build, test, and deploy your code
 
-* Created SSM parameter `JWT_SECRET`.
+* Created SSM parameter `JWT_SECRET` in us-east-2 region.
 For more detail about each of these steps, see the project lesson.
