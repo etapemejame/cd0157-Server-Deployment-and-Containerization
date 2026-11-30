@@ -80,7 +80,7 @@ def auth():
 
     user_data = body
 
-    return jsonify(token=_get_jwt(user_data).decode('utf-8'))
+    return jsonify(token=_get_jwt(user_data)) #.decode('utf-8'))
 
 
 @APP.route('/contents', methods=['GET'])
@@ -105,9 +105,9 @@ def decode_jwt():
 
 
 def _get_jwt(user_data):
-    exp_time = datetime.datetime.utcnow() + datetime.timedelta(weeks=2)
+    exp_time = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(weeks=2)
     payload = {'exp': exp_time,
-               'nbf': datetime.datetime.utcnow(),
+               'nbf': datetime.datetime.now(datetime.timezone.utc),
                'email': user_data['email']}
     return jwt.encode(payload, JWT_SECRET, algorithm='HS256')
 
