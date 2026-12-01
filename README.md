@@ -86,4 +86,5 @@ Completing the project involves several steps:
 6. Create a CodeBuild stage which will build, test, and deploy your code
 
 * Created SSM parameter `JWT_SECRET` in us-east-2 region.
+* Committed .env_file to repo for review purposes.
 For more detail about each of these steps, see the project lesson.
